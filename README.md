@@ -10,9 +10,9 @@ Es una API hecha con FastAPI y una base PostgreSQL en Supabase para manejar una 
 
 Cómo instalarlo y ejecutarlo
 
-La base está en Supabase. Creé las 9 tablas desde el SQL Editor, con las columnas y relaciones que se ven en el diagrama de más abajo. Los id son enteros autonuméricos.
+La base está en Supabase. Creé las 9 tablas desde el SQL Editor, con las columnas y relaciones que se ven en el diagrama de más abajo. Los id son enteros.
 
-Después copio el archivo .env.example con el nombre .env y pego la cadena de conexión de mi proyecto (botón Connect, opción Session pooler), cambiando la contraseña. Si la contraseña tiene @ se escribe %40 y si tiene # se escribe %23.
+Después copio el archivo .env.example con el nombre .env y pego la cadena de conexión de mi proyecto (botón Connect, opción Session pooler), cambiando la contraseña.
 
 En la carpeta del proyecto instalo las dependencias:
 
