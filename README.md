@@ -2,7 +2,7 @@ Trabajo práctico LPR3 - Biblioteca de juegos retro
 
 Francesco Giacosa
 
-Es una API hecha con FastAPI y una base PostgreSQL en Supabase para manejar una biblioteca de juegos retro: se cargan juegos, consolas, géneros, desarrolladoras, ejemplares y socios, y se registran préstamos y devoluciones. También le hice una página simple en HTML, CSS y JavaScript para usarla sin Postman.
+Es una API hecha con FastAPI y una base PostgreSQL en Supabase para manejar una biblioteca de juegos retro: se cargan juegos, consolas, géneros, desarrolladoras, ejemplares y socios, y se registran préstamos y devoluciones.
 
 ![Pantalla de juegos](docs/imagenes/juegos.png)
 
