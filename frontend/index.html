@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Biblioteca Retro</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <script>
+        if (location.protocol === "file:" || location.port === "5500") location.href = "http://localhost:8000";
+    </script>
+</head>
+<body>
+    <header>
+        <h1>Biblioteca Retro</h1>
+        <p>Cartuchos y discos para socios coleccionistas</p>
+    </header>
+
+    <nav>
+        <button data-seccion="juegos" class="activo">Juegos</button>
+        <button data-seccion="ejemplares">Ejemplares</button>
+        <button data-seccion="socios">Socios</button>
+        <button data-seccion="prestamos">Préstamos</button>
+        <button data-seccion="catalogo">Catálogo</button>
+    </nav>
+
+    <p id="mensaje" hidden></p>
+
+    <main>
+        <section id="juegos">
+            <form id="filtro-juegos" class="caja">
+                <input name="titulo" placeholder="Buscar por título" list="sugerencias-juegos" autocomplete="off">
+                <datalist id="sugerencias-juegos"></datalist>
+                <select name="consola_id" class="sel-consola"></select>
+                <select name="genero_id" class="sel-genero"></select>
+                <select name="desarrolladora_id" class="sel-desarrolladora"></select>
+                <input name="año_desde" type="number" placeholder="Año desde">
+                <input name="año_hasta" type="number" placeholder="Año hasta">
+                <select name="clasificacion" class="sel-clasificacion"></select>
+                <button>Filtrar</button>
+            </form>
+            <div id="lista-juegos" class="tarjetas"></div>
+            <div id="ficha" class="caja" hidden></div>
+
+            <h2>Nuevo juego</h2>
+            <form id="nuevo-juego" class="caja">
+                <input name="titulo" placeholder="Título" required>
+                <input name="año_lanzamiento" type="number" placeholder="Año" required>
+                <select name="clasificacion" class="sel-clasificacion" required></select>
+                <select name="desarrolladora_id" class="sel-desarrolladora" required></select>
+                <label>Consolas (Ctrl para varias)
+                    <select name="consolas_ids" class="sel-consolas" multiple required></select>
+                </label>
+                <label>Géneros (Ctrl para varios)
+                    <select name="generos_ids" class="sel-generos" multiple required></select>
+                </label>
+                <button>Guardar</button>
+            </form>
+        </section>
+
+        <section id="ejemplares" hidden>
+            <form id="filtro-ejemplares" class="caja">
+                <select name="juego_id" class="sel-juego"></select>
+                <select name="consola_id" class="sel-consola"></select>
+                <select name="estado" class="sel-estado"></select>
+                <select name="disponible">
+                    <option value="">Disponibilidad</option>
+                    <option value="true">Disponibles</option>
+                    <option value="false">Prestados</option>
+                </select>
+                <button>Filtrar</button>
+            </form>
+            <div class="caja"><table id="tabla-ejemplares"></table></div>
+
+            <h2>Nuevo ejemplar</h2>
+            <form id="nuevo-ejemplar" class="caja">
+                <select name="juego_id" class="sel-juego" required></select>
+                <select name="consola_id" class="sel-consola" required></select>
+                <select name="estado" class="sel-estado" required></select>
+                <button>Guardar</button>
+            </form>
+        </section>
+
+        <section id="socios" hidden>
+            <form id="filtro-socios" class="caja">
+                <input name="nombre" placeholder="Nombre o apellido" list="sugerencias-socios" autocomplete="off">
+                <datalist id="sugerencias-socios"></datalist>
+                <select name="activo">
+                    <option value="">Todos</option>
+                    <option value="true">Activos</option>
+                    <option value="false">Inactivos</option>
+                </select>
+                <button>Filtrar</button>
+            </form>
+            <div class="caja"><table id="tabla-socios"></table></div>
+            <div id="historial" class="caja" hidden></div>
+
+            <h2>Nuevo socio</h2>
+            <form id="nuevo-socio" class="caja">
+                <input name="nombre" placeholder="Nombre" required>
+                <input name="apellido" placeholder="Apellido" required>
+                <input name="email" type="email" placeholder="Email" required>
+                <button>Guardar</button>
+            </form>
+        </section>
+
+        <section id="prestamos" hidden>
+            <h2>Nuevo préstamo</h2>
+            <form id="nuevo-prestamo" class="caja">
+                <select name="socio_id" class="sel-socio" required></select>
+                <select name="ejemplar_id" class="sel-ejemplar" required></select>
+                <input name="dias" type="number" min="1" max="30" value="7" required>
+                <button>Prestar</button>
+            </form>
+
+            <h2>Préstamos</h2>
+            <form id="filtro-prestamos" class="caja">
+                <select name="socio_id" class="sel-socio"></select>
+                <select name="estado">
+                    <option value="">Todos los estados</option>
+                    <option value="vigente">Vigentes</option>
+                    <option value="vencido">Vencidos</option>
+                    <option value="devuelto">Devueltos</option>
+                </select>
+                <button>Filtrar</button>
+            </form>
+            <div class="caja"><table id="tabla-prestamos"></table></div>
+        </section>
+
+        <section id="catalogo" hidden>
+            <h2>Desarrolladoras</h2>
+            <form id="nueva-desarrolladora" class="caja">
+                <input name="nombre" placeholder="Nombre" required>
+                <input name="pais" placeholder="País" required>
+                <button>Agregar</button>
+            </form>
+            <ul id="lista-desarrolladoras" class="caja"></ul>
+
+            <h2>Consolas</h2>
+            <form id="nueva-consola" class="caja">
+                <input name="nombre" placeholder="Nombre" required>
+                <input name="fabricante" placeholder="Fabricante" required>
+                <input name="año_lanzamiento" type="number" placeholder="Año" required>
+                <button>Agregar</button>
+            </form>
+            <ul id="lista-consolas" class="caja"></ul>
+
+            <h2>Géneros</h2>
+            <form id="nuevo-genero" class="caja">
+                <input name="nombre" placeholder="Nombre" required>
+                <button>Agregar</button>
+            </form>
+            <ul id="lista-generos" class="caja"></ul>
+        </section>
+    </main>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

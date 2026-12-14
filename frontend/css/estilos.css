@@ -1,0 +1,118 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #1b1530;
+    color: #f4f0ff;
+}
+
+header {
+    text-align: center;
+    padding: 28px 10px 18px;
+    background: linear-gradient(135deg, #5b2a9d, #d6336c);
+}
+
+header h1 {
+    margin: 0;
+    font-family: "Courier New", monospace;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-shadow: 3px 3px 0 #1b1530;
+}
+
+header p { margin: 6px 0 0; }
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 16px;
+}
+
+main { max-width: 960px; margin: 0 auto; padding: 0 16px 40px; }
+
+h2 { color: #ffd166; font-size: 1.1rem; margin-top: 28px; }
+
+button {
+    background: #ffd166;
+    color: #1b1530;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover { filter: brightness(1.1); }
+
+nav button { background: #2d2350; color: #f4f0ff; }
+nav button.activo { background: #06d6a0; color: #1b1530; }
+
+button.peligro { background: #ef476f; color: white; }
+
+.caja {
+    background: #2d2350;
+    border-radius: 10px;
+    padding: 14px;
+    margin: 0 0 14px;
+    overflow-x: auto;
+}
+
+form.caja { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; }
+
+input[type="number"] { width: 120px; }
+
+input, select {
+    background: #1b1530;
+    color: #f4f0ff;
+    border: 1px solid #55468a;
+    border-radius: 6px;
+    padding: 8px;
+}
+
+label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; }
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.tarjeta {
+    background: #2d2350;
+    border-top: 5px solid #06d6a0;
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.tarjeta h3 { margin: 0 0 6px; }
+.tarjeta p { color: #bdb2e0; margin: 0 0 12px; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #443670; }
+th { color: #ffd166; }
+
+ul.caja { list-style: none; }
+ul.caja li { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; }
+
+.vigente { color: #06d6a0; }
+.vencido { color: #ef476f; }
+.devuelto { color: #bdb2e0; }
+
+#mensaje {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    max-width: 360px;
+    margin: 0;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: #06d6a0;
+    color: #1b1530;
+    font-weight: 600;
+}
+
+#mensaje.error { background: #ef476f; color: white; }
